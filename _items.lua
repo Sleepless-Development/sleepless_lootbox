@@ -1,6 +1,5 @@
 ---@meta
 
------------------------------------------------------------
 -- Example ox_inventory item definitions for sleepless_lootbox
 -- This file is for reference only and is NOT loaded at runtime.
 --
@@ -11,13 +10,10 @@
 --   Lootbox case items MUST include a server.export entry
 --   so that ox_inventory triggers this resource when used.
 --   The format is: "sleepless_lootbox.<item_name>"
------------------------------------------------------------
 
 local ox = {
-    -------------------------------------------------
     -- Lootbox Case Items
     -- These require server.export for ox_core/ox_inventory
-    -------------------------------------------------
 
     ["gun_case"] = {
         label = "Gun Case",
@@ -83,8 +79,6 @@ local ox = {
     },
 }
 
-
------------------------------------------------------------
 -- Example qb-core shared item definitions for sleepless_lootbox
 -- This file is for reference only and is NOT loaded at runtime.
 --
@@ -93,12 +87,9 @@ local ox = {
 --
 -- NOTE: Lootbox case items MUST have useable = true so that
 -- QBCore.Functions.CreateUseableItem works correctly.
------------------------------------------------------------
 
--------------------------------------------------
 -- Lootbox Case Items
 -- These require useable = true
--------------------------------------------------
 
 local qb = {
     ["gun_case"] = {

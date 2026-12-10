@@ -26,9 +26,8 @@ const Roller: React.FC<RollerProps> = ({ pool, winnerIndex, caseLabel, onComplet
     const CARD_WIDTH = 120;
     const CARD_GAP = 12;
     const CARD_TOTAL = CARD_WIDTH + CARD_GAP;
-    const REPEAT_COUNT = 5; // Repeat pool this many times for infinite effect
+    const REPEAT_COUNT = 5;
 
-    // Create extended pool by repeating items
     const extendedPool = React.useMemo(() => {
         const repeated: RollItem[] = [];
         for (let i = 0; i < REPEAT_COUNT; i++) {
@@ -37,42 +36,34 @@ const Roller: React.FC<RollerProps> = ({ pool, winnerIndex, caseLabel, onComplet
         return repeated;
     }, [pool]);
 
-    // Adjust winner index to be in the middle section of repeated items
-    // This ensures we always have items on both sides
+    // Keep the winner in a middle repeat so cards stay on both sides.
     const adjustedWinnerIndex = React.useMemo(() => {
         const middleRepeat = Math.floor(REPEAT_COUNT / 2);
         return middleRepeat * pool.length + winnerIndex;
     }, [pool.length, winnerIndex]);
 
-    // Store winner index in ref for use in completion callback
     actualWinnerIndexRef.current = winnerIndex; // Keep original for reporting correct item
 
-    // Start the roll animation
     useEffect(() => {
         if (pool.length === 0) return;
 
-        // Reset state for new roll
         hasCompletedRef.current = false;
         setShowWinHighlight(false);
         setDisplayWinnerIndex(adjustedWinnerIndex);
         setTranslateX(0);
         setIsRolling(false);
 
-        // Small delay to ensure UI is ready
         const startDelay = setTimeout(() => {
-            // Get the actual viewport width
             const viewportWidth = viewportRef.current?.offsetWidth || 900;
             const viewportCenter = viewportWidth / 2;
 
-            // Calculate position: we want the winning card's center at the viewport center
-            // Use adjustedWinnerIndex which is in the middle of the repeated pool
+            // Land the winning card's center on the viewport center.
             const cardCenterPosition = adjustedWinnerIndex * CARD_TOTAL + CARD_WIDTH / 2;
             const scrollPosition = cardCenterPosition - viewportCenter;
 
             setIsRolling(true);
             setTranslateX(scrollPosition);
 
-            // Play roll sound
             if (rollAudioRef.current) {
                 rollAudioRef.current.currentTime = 0;
                 rollAudioRef.current.play().catch(() => {});
@@ -82,7 +73,6 @@ const Roller: React.FC<RollerProps> = ({ pool, winnerIndex, caseLabel, onComplet
         return () => clearTimeout(startDelay);
     }, [pool, winnerIndex, adjustedWinnerIndex, CARD_TOTAL, CARD_WIDTH]);
 
-    // Handle roll completion
     useEffect(() => {
         if (!isRolling || hasCompletedRef.current) return;
 
@@ -95,12 +85,10 @@ const Roller: React.FC<RollerProps> = ({ pool, winnerIndex, caseLabel, onComplet
             setDisplayWinnerIndex(winnerIdx);
             setShowWinHighlight(true);
 
-            // Stop roll sound
             if (rollAudioRef.current) {
                 rollAudioRef.current.pause();
             }
 
-            // Small delay before notifying parent
             setTimeout(() => {
                 const winner = pool[winnerIdx];
                 if (winner) {
@@ -116,28 +104,22 @@ const Roller: React.FC<RollerProps> = ({ pool, winnerIndex, caseLabel, onComplet
 
     return (
         <div className={styles.container}>
-            {/* Case Label */}
             <div className={styles.header}>
                 <h2 className={styles.title}>{caseLabel}</h2>
                 <p className={styles.subtitle}>Opening...</p>
             </div>
 
-            {/* Main Roller */}
             <div className={styles.viewport} ref={viewportRef}>
-                {/* Center Marker */}
                 <div className={styles.marker} />
                 <div className={styles.markerGlow} />
 
-                {/* Edge Fades */}
                 <div className={`${styles.fade} ${styles.fadeLeft}`} />
                 <div className={`${styles.fade} ${styles.fadeRight}`} />
 
-                {/* Scrolling Track */}
                 <div
                     ref={rollerRef}
                     className={trackClasses}
                     style={{
-                        // Simply translate left by the scroll position
                         transform: `translateX(${-translateX}px)`,
                         transitionDuration: `5000ms`,
                     }}
@@ -155,7 +137,6 @@ const Roller: React.FC<RollerProps> = ({ pool, winnerIndex, caseLabel, onComplet
                 </div>
             </div>
 
-            {/* Hidden Audio Element */}
             <audio ref={rollAudioRef} src={rollSound} preload="auto" />
         </div>
     );

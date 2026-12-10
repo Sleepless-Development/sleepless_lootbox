@@ -42,7 +42,6 @@ function Inventory.addItem(source, item, amount, metadata)
 	local xPlayer = ESX.GetPlayerFromId(source)
 	if not xPlayer then return false end
 
-	-- Handle money specially
 	if item == 'money' then
 		xPlayer.addMoney(amount)
 		return true

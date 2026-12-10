@@ -2,17 +2,13 @@
 
 ---@alias Rarity 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary'
 
--------------------------------------------------
 -- External Types
--------------------------------------------------
 
 ---@class OxSelector
 ---@field new fun(self: OxSelector, items: WeightedLootItem[]): OxSelector Create a new selector
 ---@field getRandomWeighted fun(self: OxSelector): LootItemData Get a random item based on weights
 
--------------------------------------------------
 -- Loot Item Types
--------------------------------------------------
 
 ---@class BonusItem
 ---@field name string Item spawn name
@@ -32,9 +28,7 @@
 
 ---@alias WeightedLootItem { [1]: number, [2]: LootItemData } Weight and item data tuple
 
--------------------------------------------------
 -- Lootbox Types
--------------------------------------------------
 
 ---@class LootboxData
 ---@field label string Display name for the lootbox
@@ -53,9 +47,7 @@
 ---@field totalWeight number Total weight of all items
 ---@field rarityThresholds? table<Rarity, number> Optional per-lootbox rarity weight thresholds
 
--------------------------------------------------
 -- Roll Types
--------------------------------------------------
 
 ---@class RollItem
 ---@field name string Item spawn name
@@ -79,17 +71,13 @@
 ---@field caseName string The lootbox identifier
 ---@field caseLabel string The lootbox display label
 
--------------------------------------------------
 -- Client State
--------------------------------------------------
 
 ---@class ClientLootboxState
 ---@field isRolling boolean Whether a roll is in progress
 ---@field currentCase? string Name of the current case being rolled
 
--------------------------------------------------
 -- Bridge Types
--------------------------------------------------
 
 ---@class FrameworkBridge
 ---@field name string Framework name identifier
@@ -106,9 +94,7 @@
 ---@field getItemLabel fun(item: string): string? Get item label
 ---@field getItemImage fun(item: string): string? Get item image URL
 
--------------------------------------------------
 -- Config Types
--------------------------------------------------
 
 ---@class LootboxConfig
 ---@field poolSize number Number of items in the roller pool
@@ -126,9 +112,7 @@
 ---@field showChances boolean Show percentage chances in preview
 ---@field celebrationDuration number Duration of win celebration in ms
 
--------------------------------------------------
 -- Exports
--------------------------------------------------
 
 exports.sleepless_lootbox = {}
 

@@ -12,14 +12,14 @@ A CS:GO-style lootbox/case opening system for FiveM with weight-based loot pools
 
 ## Features
 
-- 🎰 **CS:GO-style roller animation** - Smooth spinning animation
-- ⚖️ **Weight-based loot system** - Uses `ox_lib` selector for flexible drop rates
-- 👀 **Preview system** - Players can view case contents and drop chances before opening
-- 🎨 **Rarity system** - Visual rarity tiers (Common, Uncommon, Rare, Epic, Legendary)
-- 🔧 **Framework agnostic** - Supports ESX, QBCore, Qbox, and ox_core out of the box
-- 📦 **Multiple inventory support** - Works with ox_inventory, qb-inventory, and wasabi_inventory
-- 🎁 **Metadata support** - Items can include custom metadata
-- 📝 **Config + Runtime API** - Define lootboxes in config or register them dynamically via exports
+- **CS:GO-style roller animation** - Smooth spinning animation
+- **Weight-based loot system** - Uses `ox_lib` selector for flexible drop rates
+- **Preview system** - Players can view case contents and drop chances before opening
+- **Rarity system** - Visual rarity tiers (Common, Uncommon, Rare, Epic, Legendary)
+- **Framework agnostic** - Supports ESX, QBCore, Qbox, and ox_core out of the box
+- **Multiple inventory support** - Works with sleepless_inventory, ox_inventory, qb-inventory, and wasabi_inventory
+- **Metadata support** - Items can include custom metadata
+- **Config + Runtime API** - Define lootboxes in config or register them dynamically via exports
 
 ## Dependencies
 
@@ -213,9 +213,9 @@ When using **ox_core**, usable items are handled through **ox_inventory** item d
 },
 ```
 
-The export name must match the format `sleepless_lootbox.<item_name>`, where `<item_name>` is the lootbox name defined in your config or registered via exports. This is handled automatically by the bridge when `config.registerUsableItems` is enabled — you just need to make sure the item definitions include the `server.export`.
+The export name must match the format `sleepless_lootbox.<item_name>`, where `<item_name>` is the lootbox name defined in your config or registered via exports. This is handled automatically by the bridge when `config.registerUsableItems` is enabled. You just need to make sure the item definitions include the `server.export`.
 
-> **📄 Reference:** See [`_items.lua`](_items.lua) for a complete set of example ox_inventory item definitions covering all default lootbox cases and their contents. This file is not loaded at runtime — it's purely for reference. Copy the relevant entries into your `ox_inventory/data/items.lua`.
+> **Reference:** See [`_items.lua`](_items.lua) for a complete set of example ox_inventory item definitions covering all default lootbox cases and their contents. This file is not loaded at runtime. It's purely for reference. Copy the relevant entries into your `ox_inventory/data/items.lua`.
 
 ## QBCore
 
@@ -237,9 +237,9 @@ When using **QBCore** lootbox case items must be defined in your shared items (`
 },
 ```
 
-The `useable = true` flag is what allows `QBCore.Functions.CreateUseableItem` to register the callback. When `config.registerUsableItems` is enabled, the resource handles this automatically — you just need to make sure the item definitions exist with `useable = true`.
+The `useable = true` flag is what allows `QBCore.Functions.CreateUseableItem` to register the callback. When `config.registerUsableItems` is enabled, the resource handles this automatically. You just need to make sure the item definitions exist with `useable = true`.
 
-> **📄 Reference:** See [`_items.lua`](_items.lua) for a complete set of example qb-core shared item definitions covering all default lootbox cases and their contents. This file is not loaded at runtime — it's purely for reference. Copy the relevant entries into your `qb-core/shared/items.lua`.
+> **Reference:** See [`_items.lua`](_items.lua) for a complete set of example qb-core shared item definitions covering all default lootbox cases and their contents. This file is not loaded at runtime. It's purely for reference. Copy the relevant entries into your `qb-core/shared/items.lua`.
 
 ## Documentation
 

@@ -9,7 +9,6 @@ import Preview from "./Preview";
 import Winner from "./Winner";
 import styles from "./App.module.css";
 
-// Helper function for generating dummy data (used in browser testing)
 const RARITY_DATA = {
     common: { color: "#94999a", label: "Common" },
     uncommon: { color: "#26c057", label: "Uncommon" },
@@ -37,7 +36,6 @@ function generateDummyPool(): RollItem[] {
     });
 }
 
-// Debug data for browser testing
 if (isEnvBrowser()) {
     debugData(
         [
@@ -59,11 +57,9 @@ const App: React.FC = () => {
     const [previewData, setPreviewData] = useState<PreviewData | null>(null);
     const [winner, setWinner] = useState<RollItem | null>(null);
 
-    // Handle visibility
     useNuiEvent<boolean>("setVisible", (data) => {
         setVisible(data);
         if (!data) {
-            // Reset state when hiding
             setViewState("idle");
             setRollData(null);
             setPreviewData(null);
@@ -71,28 +67,23 @@ const App: React.FC = () => {
         }
     });
 
-    // Handle roll start
     useNuiEvent<RollData>("startRoll", (data) => {
-        // Reset any existing state (e.g., if starting a new roll during winner screen)
         setWinner(null);
         setPreviewData(null);
         setRollData(data);
         setViewState("rolling");
     });
 
-    // Handle preview
     useNuiEvent<PreviewData>("showPreview", (data) => {
         setPreviewData(data);
         setViewState("preview");
     });
 
-    // Handle close preview
     useNuiEvent("closePreview", () => {
         setPreviewData(null);
         setViewState("idle");
     });
 
-    // Handle reset
     useNuiEvent("reset", () => {
         setViewState("idle");
         setRollData(null);
@@ -100,14 +91,12 @@ const App: React.FC = () => {
         setWinner(null);
     });
 
-    // Handle roll complete
     const handleRollComplete = useCallback((winnerItem: RollItem) => {
         setWinner(winnerItem);
         setViewState("winner");
         fetchNui("rollComplete", { winner: winnerItem });
     }, []);
 
-    // Handle close
     const handleClose = useCallback(() => {
         if (viewState === "rolling") return; // Don't allow closing during roll
 
@@ -119,19 +108,16 @@ const App: React.FC = () => {
         setWinner(null);
     }, [viewState]);
 
-    // Handle close preview
     const handleClosePreview = useCallback(() => {
         fetchNui("closePreview");
         setPreviewData(null);
         setViewState("idle");
     }, []);
 
-    // Handle winner acknowledge
     const handleWinnerClose = useCallback(() => {
         handleClose();
     }, [handleClose]);
 
-    // Handle ESC key
     useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
             if (e.key === "Escape") {
@@ -147,12 +133,10 @@ const App: React.FC = () => {
         return () => window.removeEventListener("keydown", handleKeyDown);
     }, [viewState, handleClose, handleClosePreview]);
 
-    // Notify ready
     useEffect(() => {
         fetchNui("ready");
     }, []);
 
-    // Debug controls for browser testing
     const renderDebugControls = () => {
         if (!isEnvBrowser()) return null;
 

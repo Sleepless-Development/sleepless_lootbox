@@ -64,7 +64,7 @@ function LootboxManager.onRollComplete(winner)
     lib.print.debug(('Roll complete - Winner: %s x%d'):format(winner.name, winner.amount))
 
     -- Clear rolling state when animation completes (entering winner screen)
-    -- This allows the player to start a new roll during the winner screen
+    -- The winner screen is not a roll, so another case can start.
     isRolling = false
 
     TriggerServerEvent('sleepless_lootbox:claimReward')

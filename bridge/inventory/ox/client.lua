@@ -1,10 +1,12 @@
 local config = require 'config'
 
-local ox_inventory = exports.ox_inventory
+local usingSleeplessInventory = GetResourceState('sleepless_inventory'):find('start')
+local inventoryResource = usingSleeplessInventory and 'sleepless_inventory' or 'ox_inventory'
+local ox_inventory = exports[inventoryResource]
 
 local Inventory = {}
 
-Inventory.name = 'ox_inventory'
+Inventory.name = inventoryResource
 
 ---@param item string
 ---@return string?

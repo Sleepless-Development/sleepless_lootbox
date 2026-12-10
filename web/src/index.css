@@ -200,7 +200,6 @@ body {
     }
 }
 
-/* Utility Classes */
 .fade-in {
     animation: fadeIn var(--transition-normal) forwards;
 }

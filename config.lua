@@ -1,8 +1,6 @@
 local config = {}
 
--------------------------------------------------
 -- General Settings
--------------------------------------------------
 config.debug = true
 
 -- image file extension
@@ -11,12 +9,16 @@ config.imageExtension = 'webp'
 -- image path
 config.imagePath = "nui://ox_inventory/web/images"
 
+if GetResourceState('sleepless_inventory'):find('start')
+    and not GetResourceState('wasabi_inventory'):find('start')
+    and config.imagePath == 'nui://ox_inventory/web/images' then
+    config.imagePath = 'nui://sleepless_inventory/web/images'
+end
+
 -- Whether to automatically register lootboxes as usable items
 config.registerUsableItems = true
 
--------------------------------------------------
 -- Rarity Configuration
--------------------------------------------------
 -- Define rarity tiers and their colors for UI display
 -- Items can optionally specify a rarity, or it can be auto-calculated from weight
 
@@ -58,9 +60,7 @@ config.rarities = {
 -- Order of rarities from most common to least common (for auto-calculation)
 config.rarityOrder = { 'common', 'uncommon', 'rare', 'epic', 'legendary' }
 
--------------------------------------------------
 -- Lootbox Definitions
--------------------------------------------------
 -- Format: { weight, { name = 'item_name', amount = 1, metadata = {}, rarity = 'optional' } }
 -- Weight determines drop chance relative to other items
 -- Higher weight = more common
@@ -265,7 +265,7 @@ config.lootboxes = {
                 name = 'vehicle_blista',
                 label = 'Blista',
                 amount = 1,
-                image = 'nui://ox_inventory/web/images/vehicle_crate.webp', -- Custom image for display
+                image = config.imagePath .. '/vehicle_crate.webp', -- Custom image for display
                 rewardType = 'vehicle',
                 rewardData = { model = 'blista', garage = 'legion' },
             } },
@@ -273,7 +273,7 @@ config.lootboxes = {
                 name = 'vehicle_prairie',
                 label = 'Prairie',
                 amount = 1,
-                image = 'nui://ox_inventory/web/images/vehicle_crate.webp',
+                image = config.imagePath .. '/vehicle_crate.webp',
                 rewardType = 'vehicle',
                 rewardData = { model = 'prairie', garage = 'legion' },
             } },
@@ -283,7 +283,7 @@ config.lootboxes = {
                 name = 'vehicle_buffalo',
                 label = 'Buffalo',
                 amount = 1,
-                image = 'nui://ox_inventory/web/images/vehicle_crate.webp',
+                image = config.imagePath .. '/vehicle_crate.webp',
                 rewardType = 'vehicle',
                 rewardData = { model = 'buffalo', garage = 'legion' },
             } },
@@ -291,7 +291,7 @@ config.lootboxes = {
                 name = 'vehicle_sultan',
                 label = 'Sultan',
                 amount = 1,
-                image = 'nui://ox_inventory/web/images/vehicle_crate.webp',
+                image = config.imagePath .. '/vehicle_crate.webp',
                 rewardType = 'vehicle',
                 rewardData = { model = 'sultan', garage = 'legion' },
             } },
@@ -301,7 +301,7 @@ config.lootboxes = {
                 name = 'vehicle_elegy2',
                 label = 'Elegy RH8',
                 amount = 1,
-                image = 'nui://ox_inventory/web/images/vehicle_crate.webp',
+                image = config.imagePath .. '/vehicle_crate.webp',
                 rewardType = 'vehicle',
                 rewardData = { model = 'elegy2', garage = 'legion' },
             } },
@@ -309,7 +309,7 @@ config.lootboxes = {
                 name = 'vehicle_comet2',
                 label = 'Comet',
                 amount = 1,
-                image = 'nui://ox_inventory/web/images/vehicle_crate.webp',
+                image = config.imagePath .. '/vehicle_crate.webp',
                 rewardType = 'vehicle',
                 rewardData = { model = 'comet2', garage = 'legion' },
             } },
@@ -319,7 +319,7 @@ config.lootboxes = {
                 name = 'vehicle_zentorno',
                 label = 'Zentorno',
                 amount = 1,
-                image = 'nui://ox_inventory/web/images/vehicle_crate.webp',
+                image = config.imagePath .. '/vehicle_crate.webp',
                 rarity = 'epic',
                 rewardType = 'vehicle',
                 rewardData = { model = 'zentorno', garage = 'legion' },
@@ -330,7 +330,7 @@ config.lootboxes = {
                 name = 'vehicle_adder',
                 label = 'Adder',
                 amount = 1,
-                image = 'nui://ox_inventory/web/images/vehicle_crate.webp',
+                image = config.imagePath .. '/vehicle_crate.webp',
                 rarity = 'legendary',
                 rewardType = 'vehicle',
                 rewardData = { model = 'adder', garage = 'legion' },
@@ -339,9 +339,7 @@ config.lootboxes = {
     },
 }
 
--------------------------------------------------
 -- Server Settings
--------------------------------------------------
 config.server = {
     -- Enable version checking on server start
     versionCheckEnabled = true,
